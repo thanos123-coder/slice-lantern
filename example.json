@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    {
+      "id": "A",
+      "before": 10,
+      "after": 2,
+      "tags": "math",
+      "reference": "line 1"
+    },
+    {
+      "id": "B",
+      "before": 9,
+      "after": 2,
+      "tags": "math",
+      "reference": "line 2"
+    },
+    {
+      "id": "C",
+      "before": 8,
+      "after": 3,
+      "tags": "style",
+      "reference": "line 3"
+    }
+  ],
+  "plan": [
+    {
+      "slots": 2,
+      "bonus": 3
+    }
+  ]
+}

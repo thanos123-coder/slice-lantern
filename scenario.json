@@ -1,0 +1,56 @@
+{
+  "title": "Style improves by one point",
+  "note": "Raise C’s later score from 3 to 4. After A, C’s loss of 4 plus a bonus of 3 ties B’s 7, so input order selects B and leaves style uncovered.",
+  "input": {
+    "pairs": [
+      {
+        "id": "A",
+        "before": 10,
+        "after": 2,
+        "tags": "math",
+        "reference": "line 1"
+      },
+      {
+        "id": "B",
+        "before": 9,
+        "after": 2,
+        "tags": "math",
+        "reference": "line 2"
+      },
+      {
+        "id": "C",
+        "before": 8,
+        "after": 4,
+        "tags": "style",
+        "reference": "line 3"
+      }
+    ],
+    "plan": [
+      {
+        "slots": 2,
+        "bonus": 3
+      }
+    ]
+  },
+  "table": "queue",
+  "expected": [
+    {
+      "id": "A",
+      "reference": "line 1",
+      "loss": 8,
+      "score": 11,
+      "added": "math",
+      "tiedAlternatives": 0,
+      "firstTiedAlternative": ""
+    },
+    {
+      "id": "B",
+      "reference": "line 2",
+      "loss": 7,
+      "score": 7,
+      "added": "",
+      "tiedAlternatives": 1,
+      "firstTiedAlternative": "C"
+    }
+  ]
+}

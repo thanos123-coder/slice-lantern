@@ -1,0 +1,33 @@
+{
+  "name": "Slice Lantern",
+  "slug": "slice-lantern",
+  "job": "Prioritize paired outputs for human review under a fixed slot budget after an evaluation changes.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "An evaluation owner has 200 paired responses but only ten reading slots. Sorting by score drop alone can fill every slot with the same failure pattern.",
+  "tables": {
+    "pairs": "id identifies a pair, before and after are comparable numeric scores, tags lists comma-separated behavior labels and reference names the example.",
+    "plan": "One row gives whole review slots and nonnegative novelty bonus per uncovered tag."
+  },
+  "method": "Compute positive score losses. Repeatedly score remaining regressions by loss plus new tag bonus. Select the highest gain with stable ties and update coverage. Stop at capacity or exhaustion. Keep tags without any regression separate.",
+  "handoff": "Use the selected example references for human review and the tag ledger to identify blind spots. Repeat at zero bonus to see the cost of diversity.",
+  "limits": "Scores are supplied and may be biased. This is a targeted sample. It cannot estimate a population failure rate.",
+  "checks": "A larger bonus can favor a new behavior. Improvements alone yield an empty review queue. Duplicate tags count once per example.",
+  "pilot": "Compare distinct human-confirmed failure modes found in equal-sized queues with and without coverage weighting.",
+  "review": {
+    "change": "Added the highest-loss unreviewed item ID for each tag and preserved decimal ties across both ranking methods.",
+    "guide": "Open nextId in tagRemainders to find the next example for a topic. Tied remaining losses use input order. A blank entry means the topic has no unreviewed decline.",
+    "test": "Declines of 0.3 to 0.1 and 0.2 to 0 tie at 0.2. The first pair wins a single slot and the second becomes the next item for its topic.",
+    "limit": "One item can be the next review for several topics. Deduplicate IDs before allocating more slots."
+  },
+  "upgrade": {
+    "table": "comparison",
+    "title": "Measure the price of wider coverage",
+    "guide": "Compare severity-only selection with the diversity-aware queue for the same number of slots. Use tradeoffs to find the displaced reviews and tagRemainders for the largest overlooked losses inside each topic.",
+    "example": "The sample’s diversity queue covers two tags and 13 points of decline. Severity alone covers one tag and 15 points.",
+    "change": "Added severity-only benchmarking, individual selection differences and unresolved loss by topic.",
+    "limit": "An item can belong to several tags. Use comparison for a total without double counting."
+  },
+  "tip": "Inspect a tied alternative at the final slot. Input order breaks equal scores and may leave an entire behavior uncovered."
+}
